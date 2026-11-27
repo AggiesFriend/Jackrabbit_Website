@@ -907,3 +907,67 @@ footer {
 
     .footer-content { flex-direction: column; }
 }
+
+/* ============================================================
+   READING OPTIONS (js/reading-options.js, css/reading-options.css)
+   The reader's chosen colours arrive on <html> as --read-bg and
+   --read-fg. Here they recolour the reading column only; the
+   navbar, hero and footer keep the site's own colours. The tints
+   for boxes, rules and labels are mixed from the two chosen
+   colours, so any pair the reader picks stays consistent.
+   ============================================================ */
+:root[data-reading] .story {
+    --card: var(--read-bg);
+    --ink: var(--read-fg);
+    --paper: color-mix(in srgb, var(--read-bg) 93%, var(--read-fg));
+    --log-bg: color-mix(in srgb, var(--read-bg) 90%, var(--read-fg));
+    --line: color-mix(in srgb, var(--read-bg) 80%, var(--read-fg));
+    --log-line: color-mix(in srgb, var(--read-bg) 76%, var(--read-fg));
+    --muted: color-mix(in srgb, var(--read-fg) 68%, var(--read-bg));
+    --accent-deep: color-mix(in srgb, var(--read-fg) 75%, #1d4c76);
+    --accent: color-mix(in srgb, var(--read-fg) 55%, #2b6699);
+    background-color: var(--card);
+    color: var(--ink);
+}
+
+:root[data-reading] .story .log,
+:root[data-reading] .story .record,
+:root[data-reading] .story pre.readout { color: var(--ink); }
+
+:root[data-reading] .story .story-part h2,
+:root[data-reading] .story .author-note h2 { color: var(--ink); }
+
+/* The buttons after the story keep the site's accent, which white text needs */
+:root[data-reading] .story .story-nav .btn-accent {
+    background-color: #2b6699;
+    color: #ffffff;
+}
+
+:root[data-reading] .story .story-nav .btn-accent:hover { background-color: #1d4c76; }
+
+/* Reading fonts, as in the game: the alternatives are a touch more spaced */
+:root[data-reading-font="sans"] .story-body,
+:root[data-reading-font="sans"] .author-note {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+    letter-spacing: 0.01em;
+    word-spacing: 0.04em;
+}
+
+:root[data-reading-font="dyslexic"] .story-body,
+:root[data-reading-font="dyslexic"] .author-note {
+    /* OpenDyslexic or Atkinson Hyperlegible if the reader has them installed */
+    font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', 'Comic Sans MS', Verdana, system-ui, sans-serif;
+    letter-spacing: 0.03em;
+    word-spacing: 0.08em;
+}
+
+:root[data-reading-size="large"] .story-body { font-size: 1.3rem; }
+:root[data-reading-size="xlarge"] .story-body { font-size: 1.5rem; }
+
+@media screen and (max-width: 768px) {
+    :root[data-reading-size="large"] .story-body { font-size: 1.2rem; }
+    :root[data-reading-size="xlarge"] .story-body { font-size: 1.38rem; }
+}
+
+/* Room at the end of the page so the floating button never sits on the last words */
+.has-reading-options footer { padding-bottom: 4.5rem; }

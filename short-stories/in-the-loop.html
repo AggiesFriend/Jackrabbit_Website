@@ -26,6 +26,24 @@
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="css/short-stories.css">
+    <link rel="stylesheet" href="../css/reading-options.css">
+    <script>
+        // Reading options (../js/reading-options.js): apply the reader's saved
+        // colours, font and size before first paint, so the page doesn't flash.
+        try {
+            var ro = JSON.parse(localStorage.getItem('jackrabbit.reading'));
+            if (ro) {
+                var d = document.documentElement, hex = /^#[0-9a-f]{6}$/i;
+                if (hex.test(ro.bg) && hex.test(ro.fg)) {
+                    d.style.setProperty('--read-bg', ro.bg);
+                    d.style.setProperty('--read-fg', ro.fg);
+                    d.setAttribute('data-reading', String(ro.theme));
+                }
+                if (ro.font && ro.font !== 'default') d.setAttribute('data-reading-font', String(ro.font));
+                if (ro.size && ro.size !== 'default') d.setAttribute('data-reading-size', String(ro.size));
+            }
+        } catch (e) { /* storage unavailable: the default look applies */ }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&family=Jost:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
@@ -836,5 +854,6 @@ Approval recorded. Window reset ..... 24:00:00
 
     <script src="../js/script.js"></script>
     <script src="js/in-the-loop-glyph.js"></script>
+    <script src="../js/reading-options.js"></script>
 </body>
 </html>

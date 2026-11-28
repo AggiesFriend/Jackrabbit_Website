@@ -1858,6 +1858,15 @@ footer {
     --text-color: var(--read-fg);
 }
 
+/* The dark hero, page headers and call-to-action band are a 70-80% black
+   tint over a space photo. The photos (images/space-background.jpg and
+   stars-background.jpg) don't load, as both files are really HTML, so the
+   tint has always sat on the page colour. Keep the usual page colour under
+   them, or the tint turns olive on yellow and black on dark. */
+:root[data-reading] :is(.hero, .page-header, .cta) {
+    background-color: #f9f9f9;
+}
+
 /* Sections take the chosen background... */
 :root[data-reading] :is(.series-overview, .featured-books, .books-overview,
     .characters-grid, .contact-section, .prologue-section, #excerpt-viewer) {

@@ -954,6 +954,18 @@ section {
     gap: 1rem;
 }
 
+/* .btn-secondary is drawn in white for dark heroes; on these light pages it
+   needs the navy instead, or it vanishes (the encyclopaedia's "Return Home") */
+.book-navigation .btn-secondary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.book-navigation .btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+}
+
 /* ============================================
    CHARACTER PAGES
    ============================================ */

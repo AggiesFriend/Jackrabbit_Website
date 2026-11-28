@@ -8,11 +8,13 @@
  *   - the choice is written onto <html> as two custom properties,
  *     --read-bg and --read-fg, plus data-reading, data-reading-font and
  *     data-reading-size attributes;
- *   - each page's own stylesheet decides what those recolour (for the short
- *     stories, the reading column; see short-stories.css);
+ *   - each section's own stylesheet decides what those recolour: the reading
+ *     areas, never the navbar, the dark heroes or the footer (see the
+ *     READING OPTIONS blocks in css/styles.css, trust-us.css and
+ *     short-stories.css);
  *   - the choice is kept in localStorage, so it follows the reader from page
- *     to page. A tiny inline script in each page's <head> applies it before
- *     first paint, so there is no flash of the default colours.
+ *     to page. js/reading-prefs.js, loaded in each page's <head>, applies it
+ *     before first paint, so there is no flash of the default colours.
  *
  * Storage can be unavailable (private windows, blocked site data); every read
  * and write is guarded and the page simply falls back to its default look.
@@ -52,9 +54,36 @@
         { id: 'xlarge',  label: 'Largest' }
     ];
 
-    // Used to seed the colour pickers while the page shows its own colours.
-    var PAGE_BG = '#fdfcf8';
-    var PAGE_FG = '#1a2030';
+    // The page's own colours, used for the "Default" swatch and to seed the
+    // colour pickers. Read from the page in build(), before any choice applies.
+    var PAGE_BG = '#ffffff';
+    var PAGE_FG = '#222222';
+
+    function toHex(rgb) {
+        var m = /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(rgb || '');
+        if (!m) return null;
+        return '#' + [m[1], m[2], m[3]].map(function (n) {
+            return ('0' + Math.min(255, parseInt(n, 10)).toString(16)).slice(-2);
+        }).join('');
+    }
+
+    function readPageColours() {
+        var root = document.documentElement;
+        var saved = {
+            reading: root.getAttribute('data-reading'),
+            bg: root.style.getPropertyValue('--read-bg'),
+            fg: root.style.getPropertyValue('--read-fg')
+        };
+        root.removeAttribute('data-reading');
+        var cs = getComputedStyle(document.body);
+        PAGE_BG = toHex(cs.backgroundColor) || PAGE_BG;
+        PAGE_FG = toHex(cs.color) || PAGE_FG;
+        if (saved.reading) {
+            root.setAttribute('data-reading', saved.reading);
+            root.style.setProperty('--read-bg', saved.bg);
+            root.style.setProperty('--read-fg', saved.fg);
+        }
+    }
 
     function findById(list, id) {
         for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -107,6 +136,7 @@
     }
 
     function build() {
+        readPageColours();
         var prefs = load();
         apply(prefs);
 

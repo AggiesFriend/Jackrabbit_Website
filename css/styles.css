@@ -1821,3 +1821,113 @@ footer {
     padding: 1.5rem 1.5rem 0;
   }
 }
+
+/* ============================================
+   READING OPTIONS (js/reading-options.js, css/reading-options.css)
+   The reader's chosen colours arrive on <html> as --read-bg and
+   --read-fg, with tints --rd-card, --rd-chip, --rd-line and
+   --rd-muted. They recolour the page body and its light sections
+   and cards; the navbar, the dark heroes and bands, and the footer
+   keep their own colours. Links and accents are mixed towards the
+   text colour so they stay readable on any background, while
+   filled buttons keep the real accent their white text needs.
+   ============================================ */
+:root[data-reading] body {
+    --rd-accent: var(--accent-color);
+    --rd-secondary: var(--secondary-color);
+    background-color: var(--read-bg);
+    color: var(--read-fg);
+}
+
+:root[data-reading] main {
+    --accent-color: color-mix(in srgb, var(--rd-accent) 45%, var(--read-fg));
+    --secondary-color: color-mix(in srgb, var(--rd-secondary) 50%, var(--read-fg));
+    --background-color: var(--read-bg);
+    --text-color: var(--read-fg);
+}
+
+/* Sections take the chosen background... */
+:root[data-reading] :is(.series-overview, .featured-books, .books-overview,
+    .characters-grid, .contact-section, .prologue-section, #excerpt-viewer) {
+    background-color: var(--read-bg);
+}
+
+/* ...cards sit a shade off it... */
+:root[data-reading] :is(.book-card, .book-item, .book-full, .character-card,
+    .character-profile, .encyclopaedia-card, .contact-form-container, .contact-form) {
+    background-color: var(--rd-card);
+}
+
+/* ...and chips, quotes and notices a shade further */
+:root[data-reading] :is(.character-item, .theme-item, .trait, .game-tags li,
+    .game-item code, .review-snippet, .book-reviews blockquote, .character-quote,
+    .spoiler-notice) {
+    background: var(--rd-chip);
+}
+
+:root[data-reading] main [style*="#f5f5f5"] { background-color: var(--rd-chip) !important; }
+
+/* Headings and labels that were set in the dark navy */
+:root[data-reading] :is(.feature h3, #excerpt-viewer button, .book-section h3,
+    .prologue-header h2, .prologue-section h2, .character-section h3,
+    .contact-item h3, .contact-form label, .book-reviews h2, .game-tags li,
+    .spoiler-notice p) {
+    color: var(--read-fg);
+}
+
+:root[data-reading] :is(.review-snippet, .book-reviews, .character-quote) cite { color: var(--rd-muted); }
+
+/* Review links were a bright sky blue, set for the dark review band */
+:root[data-reading] main :is(.review-snippet, .book-reviews, .character-quote) :is(a, .review-source) {
+    color: var(--accent-color);
+}
+
+/* Outline buttons drawn in white for dark bands, where they sit on a light section */
+:root[data-reading] .book-navigation .btn-secondary {
+    color: var(--read-fg);
+    border-color: var(--read-fg);
+}
+
+:root[data-reading] :is(.book-navigation, #excerpt-viewer, .spoiler-notice) {
+    border-color: var(--rd-line);
+}
+
+:root[data-reading] main :is(input, textarea, select) {
+    background-color: var(--read-bg);
+    color: var(--read-fg);
+    border-color: var(--rd-line);
+}
+
+/* Filled buttons keep the real accent */
+:root[data-reading] main :is(.btn-primary, .read-more, .book-status, .contact-form .btn) {
+    background-color: var(--rd-accent);
+}
+
+:root[data-reading] main :is(.purchase-ctas .btn-secondary:hover, .game-item .btn-secondary:hover) {
+    background-color: var(--rd-accent);
+}
+
+:root[data-reading] main .read-more:hover { background-color: var(--rd-secondary); }
+
+/* Reading fonts, as in the game: the alternatives are a touch more spaced */
+:root[data-reading-font="sans"] main {
+    --font-body: 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+    font-family: var(--font-body);
+    letter-spacing: 0.01em;
+    word-spacing: 0.04em;
+}
+
+:root[data-reading-font="dyslexic"] main {
+    /* OpenDyslexic or Atkinson Hyperlegible if the reader has them installed */
+    --font-body: 'OpenDyslexic', 'Atkinson Hyperlegible', 'Comic Sans MS', Verdana, system-ui, sans-serif;
+    font-family: var(--font-body);
+    letter-spacing: 0.03em;
+    word-spacing: 0.08em;
+}
+
+/* Text size scales the whole page, as a browser's own text size does */
+:root[data-reading-size="large"] { font-size: 112.5%; }
+:root[data-reading-size="xlarge"] { font-size: 125%; }
+
+/* Room at the end of the page so the floating button never sits on the footer text */
+.has-reading-options footer { padding-bottom: 4.5rem; }

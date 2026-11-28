@@ -230,3 +230,13 @@
 @media print {
     .reading-options { display: none; }
 }
+
+/* Shared tints, mixed from the reader's two colours, for the section
+   stylesheets to use: a card a shade off the background, a chip a shade
+   further, a rule line, and a muted text colour. */
+:root[data-reading] {
+    --rd-card: color-mix(in srgb, var(--read-bg) 94%, var(--read-fg));
+    --rd-chip: color-mix(in srgb, var(--read-bg) 88%, var(--read-fg));
+    --rd-line: color-mix(in srgb, var(--read-bg) 76%, var(--read-fg));
+    --rd-muted: color-mix(in srgb, var(--read-fg) 70%, var(--read-bg));
+}

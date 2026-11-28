@@ -911,12 +911,12 @@ footer {
 /* ============================================================
    READING OPTIONS (js/reading-options.js, css/reading-options.css)
    The reader's chosen colours arrive on <html> as --read-bg and
-   --read-fg. Here they recolour the reading column only; the
-   navbar, hero and footer keep the site's own colours. The tints
+   --read-fg. Here they recolour the reading column and the contents
+   list; the navbar, heroes and footer keep their own colours. The tints
    for boxes, rules and labels are mixed from the two chosen
    colours, so any pair the reader picks stays consistent.
    ============================================================ */
-:root[data-reading] .story {
+:root[data-reading] :is(.story, .contents) {
     --card: var(--read-bg);
     --ink: var(--read-fg);
     --paper: color-mix(in srgb, var(--read-bg) 93%, var(--read-fg));
@@ -937,16 +937,17 @@ footer {
 :root[data-reading] .story .story-part h2,
 :root[data-reading] .story .author-note h2 { color: var(--ink); }
 
-/* The buttons after the story keep the site's accent, which white text needs */
-:root[data-reading] .story .story-nav .btn-accent {
+/* Filled buttons keep the site's accent, which their white text needs */
+:root[data-reading] :is(.story, .contents) .btn-accent {
     background-color: #2b6699;
     color: #ffffff;
 }
 
-:root[data-reading] .story .story-nav .btn-accent:hover { background-color: #1d4c76; }
+:root[data-reading] :is(.story, .contents) .btn-accent:hover { background-color: #1d4c76; }
 
 /* Reading fonts, as in the game: the alternatives are a touch more spaced */
 :root[data-reading-font="sans"] .story-body,
+:root[data-reading-font="sans"] .story-summary p,
 :root[data-reading-font="sans"] .author-note {
     font-family: 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
     letter-spacing: 0.01em;
@@ -954,6 +955,7 @@ footer {
 }
 
 :root[data-reading-font="dyslexic"] .story-body,
+:root[data-reading-font="dyslexic"] .story-summary p,
 :root[data-reading-font="dyslexic"] .author-note {
     /* OpenDyslexic or Atkinson Hyperlegible if the reader has them installed */
     font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', 'Comic Sans MS', Verdana, system-ui, sans-serif;

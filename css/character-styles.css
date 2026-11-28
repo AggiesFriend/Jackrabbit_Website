@@ -1,6 +1,6 @@
 /* Additional styles for character pages */
 .page-header {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/space-background.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/space-background.svg');
     background-size: cover;
     background-position: center;
     color: var(--light-text);

@@ -357,7 +357,7 @@ section {
    ============================================ */
 .hero {
     height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/space-background.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../images/space-background.svg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -391,7 +391,7 @@ section {
    PAGE HEADER (Other pages)
    ============================================ */
 .page-header {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/space-background.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../images/space-background.svg');
     background-size: cover;
     background-position: center;
     color: var(--light-text);
@@ -1324,7 +1324,7 @@ section {
    CTA SECTION
    ============================================ */
 .cta {
-    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../images/stars-background.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('../images/stars-background.svg');
     background-size: cover;
     background-position: center;
     color: var(--light-text);
@@ -1858,11 +1858,10 @@ footer {
     --text-color: var(--read-fg);
 }
 
-/* The dark hero, page headers and call-to-action band are a 70-80% black
-   tint over a space photo. The photos (images/space-background.jpg and
-   stars-background.jpg) don't load, as both files are really HTML, so the
-   tint has always sat on the page colour. Keep the usual page colour under
-   them, or the tint turns olive on yellow and black on dark. */
+/* The dark hero, page headers and call-to-action band are a black tint over
+   a starfield (images/space-background.svg, stars-background.svg). Should
+   the picture ever fail to load, the tint falls through to whatever is
+   underneath: keep the usual page colour there, or it turns olive on yellow. */
 :root[data-reading] :is(.hero, .page-header, .cta) {
     background-color: #f9f9f9;
 }

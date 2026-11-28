@@ -903,3 +903,60 @@ footer {
 
     .footer-content { flex-direction: column; }
 }
+
+/* ============================================================
+   READING OPTIONS (js/reading-options.js, css/reading-options.css)
+   The reader's chosen colours arrive on <html> as --read-bg and
+   --read-fg. They recolour the light sections; the navbar, hero,
+   quote bands, calls to action and footer keep their own
+   colours. --ink is the text colour here but also the dark
+   background of those bands, so it is only changed inside the
+   light sections.
+   ============================================================ */
+:root[data-reading] body {
+    background-color: var(--read-bg);
+    color: var(--read-fg);
+}
+
+:root[data-reading] :is(.section-light, .section-paper, .excerpt-section, .world-note) {
+    --ink: var(--read-fg);
+    --card: var(--rd-card);
+    --paper: var(--rd-chip);
+    --line: var(--rd-line);
+    --drizzle: var(--rd-muted);
+    --slate-soft: var(--read-fg);
+    --gold: color-mix(in srgb, #b8922e 60%, var(--read-fg));
+    --gold-deep: color-mix(in srgb, #8a6b1c 45%, var(--read-fg));
+    background-color: var(--read-bg);
+    color: var(--read-fg);
+}
+
+:root[data-reading] .world-note { border-color: var(--rd-line); }
+:root[data-reading] .world-note p { color: var(--read-fg); }
+
+/* Text set on gold or slate keeps its dark ink */
+:root[data-reading] :is(.btn-gold, .btn-gold:hover, .character-monogram.gold) { color: #24272c; }
+:root[data-reading] .btn-gold { background-color: #b8922e; }
+:root[data-reading] .btn-gold:hover { background-color: #d9b954; }
+
+/* Reading fonts, as in the game: the alternatives are a touch more spaced */
+:root[data-reading-font="sans"] main {
+    --font-body: 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+    font-family: var(--font-body);
+    letter-spacing: 0.01em;
+    word-spacing: 0.04em;
+}
+
+:root[data-reading-font="dyslexic"] main {
+    /* OpenDyslexic or Atkinson Hyperlegible if the reader has them installed */
+    --font-body: 'OpenDyslexic', 'Atkinson Hyperlegible', 'Comic Sans MS', Verdana, system-ui, sans-serif;
+    font-family: var(--font-body);
+    letter-spacing: 0.03em;
+    word-spacing: 0.08em;
+}
+
+/* Text size scales the whole page, as a browser's own text size does */
+:root[data-reading-size="large"] { font-size: 112.5%; }
+:root[data-reading-size="xlarge"] { font-size: 125%; }
+
+.has-reading-options footer { padding-bottom: 4.5rem; }

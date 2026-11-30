@@ -442,6 +442,8 @@ section { padding: 4rem 0; }
 
 .hero-livestock {
     background-image: url("../images/livestock.svg");
+    /* the scene sits in a low band, from the elephants' backs to the shallows, so a wide screen keeps all of it */
+    background-position: 70% 68%;
 }
 
 /* ----- Reading column ----- */

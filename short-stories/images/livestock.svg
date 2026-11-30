@@ -70,7 +70,7 @@
 
   <!-- falcons up early, hunting -->
   <g fill="#0c1222">
-    <use href="#falcon" transform="translate(760 250) rotate(-8) scale(1.1)"/>
+    <use href="#falcon" transform="translate(740 268) rotate(-8) scale(1.05)"/>
     <use href="#falcon" transform="translate(980 150) rotate(6) scale(0.7)"/>
     <use href="#falcon" transform="translate(720 120) rotate(-14) scale(0.5)" opacity="0.8"/>
   </g>
@@ -89,14 +89,15 @@
   <!-- elephants on the ridge: two adults and a calf -->
   <g fill="#0b101e">
     <use href="#elephant" transform="translate(900 364) scale(0.62)" fill="#171e35"/>
-    <use href="#elephant" transform="translate(590 262) scale(1.1)"/>
+    <use href="#elephant" transform="translate(610 284)"/>
     <use href="#elephant" transform="translate(408 386) scale(0.55)"/>
   </g>
 
   <!-- near bank -->
-  <path d="M 0 610 Q 260 580 520 600 T 1200 590 L 1200 800 L 0 800 Z" fill="#0d1325"/>
+  <path d="M 0 552 Q 260 530 520 546 T 1200 540 L 1200 800 L 0 800 Z" fill="#0d1325"/>
 
   <!-- the duct, and its ferrets -->
+  <g transform="translate(0 -65)">
   <g>
     <rect x="900" y="590" width="190" height="120" fill="url(#pipe)"/>
     <ellipse cx="900" cy="650" rx="34" ry="60" fill="#3e4359"/>
@@ -117,9 +118,11 @@
     <circle cx="890" cy="646" r="1.8" fill="#05080f"/>
     <circle cx="902" cy="638" r="3.5" fill="#2a2f44"/>
   </g>
+  </g>
 
   <!-- the shallows, and a few mussels -->
-  <path d="M 0 728 Q 300 716 600 726 T 1200 722 L 1200 800 L 0 800 Z" fill="url(#water)"/>
+  <path d="M 0 640 Q 300 630 600 638 T 1200 634 L 1200 800 L 0 800 Z" fill="url(#water)"/>
+  <g transform="translate(0 -100)">
   <ellipse cx="830" cy="740" rx="160" ry="6" fill="#ffc979" opacity="0.12" filter="url(#soft)"/>
   <g stroke="#8cc8ee" stroke-width="1" fill="none" opacity="0.18">
     <path d="M 520 744 q 40 -4 80 0"/><path d="M 760 760 q 50 -4 100 0"/><path d="M 1020 748 q 40 -4 80 0"/>
@@ -129,5 +132,6 @@
     <use href="#mussel" transform="translate(668 778) rotate(18) scale(0.85)"/>
     <use href="#mussel" transform="translate(700 768) rotate(-30) scale(0.9)"/>
     <use href="#mussel" transform="translate(940 782) rotate(8) scale(0.8)"/>
+  </g>
   </g>
 </svg>

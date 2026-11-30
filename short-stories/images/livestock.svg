@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t">
+  <title id="t">A drone hovering at night beside a dwelling in a dark river valley, its camera light falling on five figures drawn in soot on the wall, one of them small, above a broken cooker with a fish laid on top</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090d1a"/>
+      <stop offset="1" stop-color="#121a30"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8eefc" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#d8eefc" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2c33"/>
+      <stop offset="1" stop-color="#1c1f29"/>
+    </linearGradient>
+    <radialGradient id="lit" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e9e3d4" stop-opacity="0.62"/>
+      <stop offset="0.55" stop-color="#cfc8b8" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#cfc8b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cooker" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9d6cc"/>
+      <stop offset="1" stop-color="#7d7b74"/>
+    </linearGradient>
+    <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#bfe3ff" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="wallClip"><path d="M 600 318 L 1070 318 L 1070 662 L 600 662 Z"/></clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="softer" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="smudge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <ellipse cx="300" cy="120" rx="420" ry="260" fill="url(#moon)"/>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="140" cy="70" r="1.2" opacity="0.7"/><circle cx="262" cy="148" r="1" opacity="0.5"/>
+    <circle cx="388" cy="52" r="1.4" opacity="0.8"/><circle cx="520" cy="118" r="1" opacity="0.5"/>
+    <circle cx="610" cy="40" r="1.2" opacity="0.7"/><circle cx="742" cy="96" r="1" opacity="0.55"/>
+    <circle cx="860" cy="34" r="1.3" opacity="0.75"/><circle cx="1150" cy="80" r="1" opacity="0.5"/>
+    <circle cx="70" cy="190" r="1" opacity="0.45"/><circle cx="470" cy="200" r="1.1" opacity="0.5"/>
+  </g>
+
+  <!-- far ridge, with the line of pylons along it -->
+  <path d="M 0 330 Q 160 270 330 300 T 640 280 T 940 300 T 1200 270 L 1200 800 L 0 800 Z" fill="#111830"/>
+  <g stroke="#2b3655" stroke-width="2" fill="none" opacity="0.9">
+    <path d="M 120 296 L 132 250 L 144 296 M 122 262 L 142 262 M 116 254 L 148 254"/>
+    <path d="M 330 300 L 342 254 L 354 300 M 332 266 L 352 266 M 326 258 L 358 258"/>
+    <path d="M 540 288 L 552 242 L 564 288 M 542 254 L 562 254 M 536 246 L 568 246"/>
+  </g>
+  <g stroke="#2b3655" stroke-width="1" fill="none" opacity="0.8">
+    <path d="M 0 262 Q 60 270 116 254 Q 236 268 326 258 Q 446 270 536 246 Q 640 262 720 250"/>
+    <path d="M 0 270 Q 64 278 148 254 Q 250 274 358 258 Q 466 276 568 246 Q 660 268 740 256"/>
+  </g>
+
+  <!-- valley sides and the waterfall -->
+  <path d="M 0 420 Q 120 360 260 380 Q 380 400 470 370 L 470 800 L 0 800 Z" fill="#0f1529"/>
+  <path d="M 1200 330 Q 1120 340 1090 380 L 1090 800 L 1200 800 Z" fill="#0f1529"/>
+  <path d="M 396 372 Q 404 366 416 370 L 420 512 L 400 512 Z" fill="url(#fall)" filter="url(#soft)" opacity="0.7"/>
+  <path d="M 404 374 L 406 506 M 411 372 L 412 508" stroke="#dff1ff" stroke-width="1.5" opacity="0.18" fill="none"/>
+  <ellipse cx="410" cy="514" rx="36" ry="8" fill="#bfe3ff" opacity="0.08" filter="url(#soft)"/>
+
+  <!-- floor of the valley -->
+  <rect x="0" y="660" width="1200" height="140" fill="#0a0e1c"/>
+  <rect x="0" y="658" width="1200" height="4" fill="#1b2440"/>
+
+  <!-- the dwelling -->
+  <g>
+    <path d="M 600 318 L 1070 318 L 1070 662 L 600 662 Z" fill="url(#wall)"/>
+    <g clip-path="url(#wallClip)">
+      <!-- where the camera's light lands -->
+      <ellipse cx="790" cy="490" rx="290" ry="180" fill="url(#lit)"/>
+      <!-- old marks in the plaster -->
+      <g stroke="#5a5650" stroke-width="1.2" fill="none" opacity="0.6">
+        <path d="M 640 380 l 14 22 l -6 18 l 12 20"/>
+        <path d="M 1012 350 l -10 26 l 8 14"/>
+        <path d="M 900 610 l 18 -12 l 10 8"/>
+      </g>
+      <!-- soot above the cooker -->
+      <ellipse cx="985" cy="560" rx="40" ry="44" fill="#14120f" opacity="0.4" filter="url(#softer)"/>
+      <!-- five figures, drawn in soot; one small -->
+      <g stroke="#1b1712" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#smudge)" opacity="0.9">
+        <circle cx="676" cy="438" r="15"/>
+        <path d="M 676 454 L 676 520 M 676 476 L 650 504 M 676 476 L 700 500 M 676 520 L 660 574 M 676 520 L 694 574"/>
+        <circle cx="742" cy="430" r="16"/>
+        <path d="M 742 447 L 742 516 M 742 470 L 718 498 M 742 470 L 768 494 M 742 516 L 726 574 M 742 516 L 760 574"/>
+        <circle cx="810" cy="442" r="14"/>
+        <path d="M 810 457 L 810 520 M 810 478 L 786 500 M 810 478 L 832 508 M 810 520 L 796 574 M 810 520 L 826 574"/>
+        <circle cx="874" cy="436" r="15"/>
+        <path d="M 874 452 L 874 518 M 874 474 L 852 506 M 874 474 L 898 528 M 874 518 L 858 574 M 874 518 L 890 574"/>
+        <circle cx="912" cy="506" r="10"/>
+        <path d="M 912 517 L 912 548 M 912 528 L 898 540 M 912 528 L 926 538 M 912 548 L 904 574 M 912 548 L 920 574"/>
+      </g>
+      <!-- the ground line under their feet -->
+      <path d="M 640 582 Q 760 576 930 584" stroke="#1b1712" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.75" filter="url(#smudge)"/>
+    </g>
+    <!-- eaves -->
+    <path d="M 584 324 Q 830 300 1086 324 L 1080 306 Q 830 280 590 306 Z" fill="#191d2b"/>
+    <path d="M 590 306 Q 830 282 1080 306" stroke="#2f3550" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- cooker 3, failed, with a fish laid on top -->
+  <g>
+    <ellipse cx="985" cy="662" rx="66" ry="8" fill="#000" opacity="0.5" filter="url(#soft)"/>
+    <rect x="930" y="584" width="110" height="78" rx="6" fill="url(#cooker)"/>
+    <rect x="944" y="604" width="64" height="44" rx="4" fill="#141a2b" stroke="#6a6862" stroke-width="2"/>
+    <circle cx="1024" cy="604" r="4" fill="#3a3a3a"/>
+    <circle cx="1024" cy="620" r="4" fill="#3a3a3a"/>
+    <circle cx="1024" cy="636" r="4" fill="#3a3a3a"/>
+    <circle cx="1024" cy="652" r="2.5" fill="#4a2a2a"/>
+    <path d="M 958 580 Q 984 568 1010 580 L 1022 572 L 1020 586 L 1010 582 Q 984 592 958 582 Z" fill="#8fa3ad"/>
+    <circle cx="966" cy="579" r="1.6" fill="#141a2b"/>
+  </g>
+
+  <!-- the camera's light -->
+  <polygon points="1036,214 618,372 700,640 948,606 1058,232" fill="url(#beam)" filter="url(#soft)"/>
+
+  <!-- drone 1 -->
+  <g>
+    <ellipse cx="1048" cy="196" rx="110" ry="40" fill="#8cc8ee" opacity="0.06" filter="url(#softer)"/>
+    <g stroke="#3b4664" stroke-width="5" stroke-linecap="round">
+      <line x1="1048" y1="190" x2="980" y2="170"/>
+      <line x1="1048" y1="190" x2="1116" y2="170"/>
+      <line x1="1048" y1="190" x2="1000" y2="200"/>
+      <line x1="1048" y1="190" x2="1096" y2="200"/>
+    </g>
+    <g fill="#8cc8ee" opacity="0.22">
+      <ellipse cx="980" cy="166" rx="34" ry="5"/>
+      <ellipse cx="1116" cy="166" rx="34" ry="5"/>
+      <ellipse cx="1000" cy="196" rx="30" ry="4.5"/>
+      <ellipse cx="1096" cy="196" rx="30" ry="4.5"/>
+    </g>
+    <g fill="#232c46" stroke="#3b4664" stroke-width="1.5">
+      <rect x="976" y="164" width="8" height="7" rx="2"/>
+      <rect x="1112" y="164" width="8" height="7" rx="2"/>
+      <rect x="996" y="194" width="8" height="7" rx="2"/>
+      <rect x="1092" y="194" width="8" height="7" rx="2"/>
+    </g>
+    <rect x="1018" y="178" width="60" height="24" rx="10" fill="#232c46" stroke="#3b4664" stroke-width="1.5"/>
+    <circle cx="1064" cy="186" r="2" fill="#e05a4a"/>
+    <rect x="1042" y="202" width="12" height="6" fill="#1b2440"/>
+    <g transform="translate(1046 214) rotate(-28)">
+      <rect x="-15" y="-9" width="30" height="18" rx="5" fill="#232c46" stroke="#3b4664" stroke-width="1.5"/>
+      <circle cx="-14" cy="0" r="7" fill="#0a0e1c" stroke="#3b4664" stroke-width="1.5"/>
+      <circle cx="-14" cy="0" r="3" fill="#8cc8ee"/>
+    </g>
+  </g>
+</svg>

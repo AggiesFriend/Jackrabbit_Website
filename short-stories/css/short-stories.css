@@ -440,6 +440,10 @@ section { padding: 4rem 0; }
     background-image: url("../images/in_the_loop.svg");
 }
 
+.hero-livestock {
+    background-image: url("../images/livestock.svg");
+}
+
 /* ----- Reading column ----- */
 .story {
     background-color: var(--card);
@@ -687,6 +691,132 @@ section { padding: 4rem 0; }
 
 .glyph canvas[hidden] { display: none; }
 
+/* ----- Livestock: patrol reports, the panel, votes and camera feeds ----- */
+
+/* The panel's talk: the speaker's name in a column of its own */
+.story-body .panel { margin: 0 0 1.6rem; }
+
+.story-body .panel p.line {
+    display: grid;
+    grid-template-columns: 6.6rem minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.story-body .panel .speaker {
+    font-size: 0.72em;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-top: 0.42em;
+}
+
+/* Items carried from the previous cycle */
+.story-body .carried {
+    margin: -0.6rem 0 1.6rem;
+    padding: 0 0 0 7.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--accent-deep);
+}
+
+.story-body .carried li { margin-bottom: 0.45rem; padding-left: 0.3rem; }
+
+.story-body .carried li::marker { color: var(--muted); }
+
+/* The drone's report form, and the motion that closes each item */
+.report,
+.motion {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #253049;
+}
+
+.report {
+    margin: 0 0 2rem;
+    padding: 1.2rem 1.6rem;
+    background-color: var(--log-bg);
+    border: 1px solid var(--log-line);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+}
+
+.report div,
+.motion div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.28rem 0;
+}
+
+.report dt,
+.motion dt {
+    font-size: 0.78em;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    padding-top: 0.2em;
+}
+
+.report dd,
+.motion dd { margin: 0; }
+
+.motion {
+    margin: 1.8rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--log-line);
+}
+
+/* Results of the vote on the item before, set between rules */
+.story-body .vote {
+    max-width: 30rem;
+    margin: 2.2rem auto;
+    padding: 1rem 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.9;
+}
+
+.story-body .vote p { margin: 0; }
+
+.story-body .vote .vote-out {
+    margin-top: 0.3rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    color: var(--accent-deep);
+}
+
+/* Live notes from the camera */
+.feed {
+    margin: 1.8rem 0;
+    padding: 1rem 1.4rem;
+    background-color: var(--log-bg);
+    border: 1px solid var(--log-line);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #253049;
+}
+
+.story-body .feed p { margin: 0; }
+
+.story-body .feed .feed-head {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+}
+
 /* ----- Author's note ----- */
 .author-note {
     max-width: 40rem;
@@ -903,6 +1033,15 @@ footer {
     .story-body pre.readout { font-size: 0.66rem; padding: 0.9rem 0.9rem; }
     .share { grid-template-columns: 1fr; gap: 0.8rem; }
 
+    .story-body .panel p.line { grid-template-columns: 1fr; gap: 0; margin-bottom: 0.9rem; }
+    .story-body .panel .speaker { padding-top: 0; }
+    .story-body .carried { padding-left: 1.4rem; margin-top: 0; }
+    .report { padding: 1rem 1.1rem; font-size: 0.9rem; }
+    .report div,
+    .motion div { grid-template-columns: 1fr; gap: 0; padding: 0.35rem 0; }
+    .story-body .vote { font-size: 0.74rem; letter-spacing: 0.1em; }
+    .feed { padding: 0.9rem 1.1rem; font-size: 0.84rem; }
+
     .author-note { padding: 1.8rem 1.3rem 1.2rem; }
 
     .footer-content { flex-direction: column; }
@@ -933,6 +1072,10 @@ footer {
 :root[data-reading] .story .log,
 :root[data-reading] .story .record,
 :root[data-reading] .story pre.readout { color: var(--ink); }
+
+:root[data-reading] .story .report,
+:root[data-reading] .story .motion,
+:root[data-reading] .story .feed { color: var(--ink); }
 
 :root[data-reading] .story .story-part h2,
 :root[data-reading] .story .author-note h2 { color: var(--ink); }

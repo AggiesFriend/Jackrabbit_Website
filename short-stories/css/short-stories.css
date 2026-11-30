@@ -430,14 +430,20 @@ section { padding: 4rem 0; }
 
 .hero-snowflake {
     background-image: url("../images/snowflake.svg");
+    /* keeps the tank, its label and its stand in view on a wide screen */
+    background-position: 70% 48%;
 }
 
 .hero-the-larder {
     background-image: url("../images/the_larder.svg");
+    /* keeps the pod on its plinth, under the camera in view on a wide screen */
+    background-position: 70% 49%;
 }
 
 .hero-in-the-loop {
     background-image: url("../images/in_the_loop.svg");
+    /* keeps the stones and the barley below them in view on a wide screen */
+    background-position: 70% 80%;
 }
 
 .hero-livestock {

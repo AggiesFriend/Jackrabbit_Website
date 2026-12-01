@@ -16,6 +16,11 @@
  *     to page. js/reading-prefs.js, loaded in each page's <head>, applies it
  *     before first paint, so there is no flash of the default colours.
  *
+ *   - readers can also save named presets (colours, font and size together)
+ *     and pick them from a drop-down that shows each one in its own style.
+ *     Presets live under a key of their own, so js/reading-prefs.js only ever
+ *     reads the current choice.
+ *
  * Storage can be unavailable (private windows, blocked site data); every read
  * and write is guarded and the page simply falls back to its default look.
  */
@@ -23,6 +28,9 @@
     'use strict';
 
     var KEY = 'jackrabbit.reading';
+    var PRESETS_KEY = 'jackrabbit.reading.presets';
+    var MAX_PRESETS = 20;
+    var MAX_NAME = 40;
 
     // Background / text pairs. The tints are the game's; "Bright yellow" is new.
     var THEMES = [
@@ -111,6 +119,66 @@
         try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* not kept */ }
     }
 
+    // --- Named presets ---
+
+    function cleanName(v) {
+        return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, MAX_NAME) : '';
+    }
+
+    function loadPresets() {
+        var list = null;
+        try { list = JSON.parse(localStorage.getItem(PRESETS_KEY)); } catch (e) { list = null; }
+        if (!Array.isArray(list)) return [];
+        var out = [];
+        list.forEach(function (p) {
+            if (!p || typeof p !== 'object') return;
+            var name = cleanName(p.name);
+            if (!name || out.length >= MAX_PRESETS) return;
+            var colours = isHex(p.bg) && isHex(p.fg);
+            out.push({
+                name: name,
+                theme: colours && typeof p.theme === 'string' ? p.theme : 'default',
+                bg: colours ? p.bg : null,
+                fg: colours ? p.fg : null,
+                font: findById(FONTS, p.font) ? p.font : 'default',
+                size: findById(SIZES, p.size) ? p.size : 'default'
+            });
+        });
+        return out;
+    }
+
+    // Returns false when the browser would not keep them.
+    function savePresets(list) {
+        try { localStorage.setItem(PRESETS_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+    }
+
+    function sameLook(a, b) {
+        return (a.bg || null) === (b.bg || null) && (a.fg || null) === (b.fg || null) &&
+            a.font === b.font && a.size === b.size;
+    }
+
+    function describe(p) {
+        var theme = findById(THEMES, p.theme);
+        var colours = p.bg ? (theme ? theme.label : 'Own colours') : 'Default colours';
+        return colours + ' · ' + findById(FONTS, p.font).label.replace(' (default)', '') +
+            ' · ' + findById(SIZES, p.size).label;
+    }
+
+    var PREVIEW_FONTS = {
+        'default': "'Literata', Georgia, serif",
+        sans: "'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif",
+        dyslexic: "'OpenDyslexic', 'Atkinson Hyperlegible', 'Comic Sans MS', Verdana, system-ui, sans-serif"
+    };
+    var PREVIEW_SIZES = { 'default': '1rem', large: '1.125rem', xlarge: '1.25rem' };
+
+    // Dress a drop-down row (or its button) in the preset's own look.
+    function showcase(node, p) {
+        node.style.backgroundColor = p.bg || PAGE_BG;
+        node.style.color = p.fg || PAGE_FG;
+        node.style.fontFamily = PREVIEW_FONTS[p.font];
+        node.style.fontSize = PREVIEW_SIZES[p.size];
+    }
+
     function apply(prefs) {
         var root = document.documentElement;
         if (prefs.bg && prefs.fg) {
@@ -165,6 +233,179 @@
         var close = el('button', { type: 'button', 'class': 'reading-close', 'aria-label': 'Close reading options' }, '×');
         head.appendChild(close);
         panel.appendChild(head);
+
+        // --- Saved presets ---
+        // A custom drop-down rather than a <select>, because a native list
+        // can't show each option in its own colours, font and size.
+        var presets = loadPresets();
+        var mine = el('fieldset', { 'class': 'reading-group reading-presets' });
+        mine.appendChild(el('legend', { id: 'reading-presets-label' }, 'My presets'));
+
+        var pickRow = el('div', { 'class': 'reading-preset-row' });
+        var combo = el('div', { 'class': 'reading-combo' });
+        var comboBtn = el('button', {
+            type: 'button',
+            id: 'reading-preset-button',
+            'class': 'reading-combo-button',
+            'aria-haspopup': 'listbox',
+            'aria-expanded': 'false',
+            'aria-controls': 'reading-preset-list',
+            'aria-labelledby': 'reading-presets-label reading-preset-button'
+        });
+        var listbox = el('ul', {
+            id: 'reading-preset-list',
+            'class': 'reading-combo-list',
+            role: 'listbox',
+            tabindex: '-1',
+            'aria-labelledby': 'reading-presets-label'
+        });
+        listbox.hidden = true;
+        combo.appendChild(comboBtn);
+        combo.appendChild(listbox);
+        pickRow.appendChild(combo);
+        var delBtn = el('button', { type: 'button', 'class': 'reading-preset-delete' }, 'Delete');
+        pickRow.appendChild(delBtn);
+        mine.appendChild(pickRow);
+
+        var saveRow = el('form', { 'class': 'reading-preset-save' });
+        var nameLabel = el('label', { 'for': 'reading-preset-name', 'class': 'reading-visually-hidden' }, 'Name for this preset');
+        var nameInput = el('input', {
+            type: 'text',
+            id: 'reading-preset-name',
+            maxlength: String(MAX_NAME),
+            placeholder: 'Name this look, e.g. Evening',
+            autocomplete: 'off'
+        });
+        var saveBtn = el('button', { type: 'submit', 'class': 'reading-preset-save-button' }, 'Save');
+        saveRow.appendChild(nameLabel);
+        saveRow.appendChild(nameInput);
+        saveRow.appendChild(saveBtn);
+        mine.appendChild(saveRow);
+        var status = el('p', { 'class': 'reading-preset-status', role: 'status', 'aria-live': 'polite' });
+        mine.appendChild(status);
+        panel.appendChild(mine);
+
+        var activeIndex = -1;   // highlighted row while the list is open
+
+        function currentPreset() {
+            for (var i = 0; i < presets.length; i++) if (sameLook(presets[i], prefs)) return i;
+            return -1;
+        }
+
+        function say(text) { status.textContent = text; }
+
+        function renderPresets() {
+            var current = currentPreset();
+            comboBtn.textContent = '';
+            comboBtn.removeAttribute('style');
+            if (!presets.length) {
+                comboBtn.appendChild(el('span', { 'class': 'reading-combo-name' }, 'No presets saved yet'));
+                comboBtn.disabled = true;
+            } else if (current < 0) {
+                comboBtn.appendChild(el('span', { 'class': 'reading-combo-name' }, 'Choose a preset…'));
+                comboBtn.disabled = false;
+            } else {
+                showcase(comboBtn, presets[current]);
+                comboBtn.appendChild(el('span', { 'class': 'reading-combo-name' }, presets[current].name));
+                comboBtn.disabled = false;
+            }
+            comboBtn.appendChild(el('span', { 'class': 'reading-combo-arrow', 'aria-hidden': 'true' }, '▾'));
+            delBtn.disabled = current < 0;
+            delBtn.setAttribute('aria-label', current < 0 ? 'Delete preset' : 'Delete preset ' + presets[current].name);
+
+            listbox.textContent = '';
+            presets.forEach(function (p, i) {
+                var li = el('li', {
+                    id: 'reading-preset-' + i,
+                    role: 'option',
+                    'class': 'reading-combo-option',
+                    'aria-selected': String(i === current)
+                });
+                showcase(li, p);
+                li.appendChild(el('span', { 'class': 'reading-combo-name' }, p.name));
+                li.appendChild(el('span', { 'class': 'reading-combo-meta' }, describe(p)));
+                li.addEventListener('click', function () { choose(i); });
+                li.addEventListener('pointermove', function () { highlight(i); });
+                listbox.appendChild(li);
+            });
+        }
+
+        function highlight(i) {
+            var rows = listbox.children;
+            if (!rows.length) return;
+            activeIndex = Math.max(0, Math.min(rows.length - 1, i));
+            for (var r = 0; r < rows.length; r++) rows[r].classList.toggle('is-active', r === activeIndex);
+            listbox.setAttribute('aria-activedescendant', rows[activeIndex].id);
+            rows[activeIndex].scrollIntoView({ block: 'nearest' });
+        }
+
+        function openList(open) {
+            if (open && !presets.length) return;
+            listbox.hidden = !open;
+            comboBtn.setAttribute('aria-expanded', String(open));
+            if (open) {
+                var current = currentPreset();
+                highlight(current < 0 ? 0 : current);
+                listbox.focus();
+            } else {
+                listbox.removeAttribute('aria-activedescendant');
+            }
+        }
+
+        function choose(i) {
+            var p = presets[i];
+            prefs = { theme: p.theme, bg: p.bg, fg: p.fg, font: p.font, size: p.size };
+            commit();
+            openList(false);
+            comboBtn.focus();
+            say('“' + p.name + '” applied.');
+        }
+
+        comboBtn.addEventListener('click', function () { openList(listbox.hidden); });
+        comboBtn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(true); }
+        });
+        listbox.addEventListener('keydown', function (e) {
+            var n = presets.length;
+            if (e.key === 'ArrowDown') { e.preventDefault(); highlight(activeIndex + 1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(activeIndex - 1); }
+            else if (e.key === 'Home') { e.preventDefault(); highlight(0); }
+            else if (e.key === 'End') { e.preventDefault(); highlight(n - 1); }
+            else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (activeIndex >= 0) choose(activeIndex); }
+            else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); openList(false); comboBtn.focus(); }
+            else if (e.key === 'Tab') { openList(false); }
+        });
+
+        saveRow.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = cleanName(nameInput.value);
+            if (!name) { say('Give the preset a name first.'); nameInput.focus(); return; }
+            var look = { name: name, theme: prefs.theme, bg: prefs.bg, fg: prefs.fg, font: prefs.font, size: prefs.size };
+            var existing = -1;
+            presets.forEach(function (p, i) { if (p.name.toLowerCase() === name.toLowerCase()) existing = i; });
+            var next = presets.slice();
+            if (existing >= 0) next[existing] = look;
+            else if (next.length >= MAX_PRESETS) { say('You can keep up to ' + MAX_PRESETS + ' presets. Delete one to make room.'); return; }
+            else next.push(look);
+            if (!savePresets(next)) { say('This browser isn’t letting the site save anything, so the preset can’t be kept.'); return; }
+            presets = next;
+            nameInput.value = '';
+            renderPresets();
+            say(existing >= 0 ? '“' + name + '” updated.' : '“' + name + '” saved.');
+        });
+
+        delBtn.addEventListener('click', function () {
+            var i = currentPreset();
+            if (i < 0) return;
+            var name = presets[i].name;
+            var next = presets.slice();
+            next.splice(i, 1);
+            savePresets(next);
+            presets = next;
+            renderPresets();
+            (presets.length ? comboBtn : nameInput).focus();
+            say('“' + name + '” deleted. The page keeps its current look.');
+        });
 
         // --- Colour schemes ---
         var schemes = el('fieldset', { 'class': 'reading-group' });
@@ -244,6 +485,7 @@
             fgInput.value = prefs.fg || PAGE_FG;
             fontSel.value = prefs.font;
             sizeSel.value = prefs.size;
+            renderPresets();
         }
 
         function commit() {
@@ -253,6 +495,7 @@
         }
 
         function setOpen(open) {
+            if (!open) openList(false);
             panel.hidden = !open;
             toggle.setAttribute('aria-expanded', String(open));
             if (open) {
@@ -273,6 +516,7 @@
         });
         document.addEventListener('pointerdown', function (e) {
             if (panel.hidden) return;
+            if (!listbox.hidden && !combo.contains(e.target)) openList(false);
             if (wrap.contains(e.target)) return;
             setOpen(false);
         });

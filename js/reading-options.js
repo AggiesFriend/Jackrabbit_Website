@@ -34,7 +34,7 @@
 
     // Background / text pairs. The tints are the game's; "Bright yellow" is new.
     var THEMES = [
-        { id: 'default',      label: 'Default',       bg: null,      fg: null },
+        { id: 'default',      label: 'Default colours', bg: null,    fg: null },
         { id: 'bright-yellow', label: 'Bright yellow', bg: '#fff200', fg: '#1a1400' },
         { id: 'yellow',       label: 'Yellow',        bg: '#f5edb8', fg: '#2c1a00' },
         { id: 'goldenrod',    label: 'Goldenrod',     bg: '#f0d870', fg: '#1e1000' },

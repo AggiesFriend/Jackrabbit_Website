@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t">
+  <title id="t">A white cryopod with a frosted lid in a dim bay aboard a ship, a row of identical pods fading into the dark beside it, and stars through a porthole above</title>
+  <defs>
+    <linearGradient id="bay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090d1a"/>
+      <stop offset="1" stop-color="#121a30"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3ff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="casing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f5ef"/>
+      <stop offset="0.5" stop-color="#d9d6cc"/>
+      <stop offset="1" stop-color="#9f9c93"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dcd9d0"/>
+    </linearGradient>
+    <linearGradient id="rime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#e4f1fb" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#bcd9ee" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cradle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3350"/>
+      <stop offset="1" stop-color="#141b30"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#bfe3ff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="frost" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.3"/>
+    </radialGradient>
+    <radialGradient id="world" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#9a8f86"/>
+      <stop offset="1" stop-color="#3b3632"/>
+    </radialGradient>
+    <clipPath id="portClip"><circle cx="1010" cy="150" r="78"/></clipPath>
+    <clipPath id="panelClip"><rect x="700" y="372" width="300" height="118" rx="14"/></clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="softer" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bay)"/>
+
+  <!-- ribs of the hull -->
+  <g stroke="#18203a" stroke-width="10" opacity="0.8">
+    <line x1="120" y1="0" x2="120" y2="640"/>
+    <line x1="330" y1="0" x2="330" y2="640"/>
+    <line x1="560" y1="0" x2="560" y2="640"/>
+    <line x1="1160" y1="0" x2="1160" y2="640"/>
+  </g>
+
+  <!-- porthole -->
+  <g>
+    <circle cx="1010" cy="150" r="92" fill="#1b2440"/>
+    <circle cx="1010" cy="150" r="80" fill="#3b4664"/>
+    <circle cx="1010" cy="150" r="78" fill="#03050c"/>
+    <g clip-path="url(#portClip)">
+      <g fill="#f2f0ea">
+        <circle cx="962" cy="104" r="1.4"/><circle cx="1040" cy="96" r="1"/><circle cx="1066" cy="132" r="1.6"/>
+        <circle cx="984" cy="168" r="1"/><circle cx="950" cy="190" r="1.3"/><circle cx="1030" cy="206" r="1"/>
+        <circle cx="1002" cy="120" r="0.9"/><circle cx="1072" cy="182" r="1.1"/><circle cx="944" cy="142" r="0.8"/>
+        <circle cx="1018" cy="176" r="0.8"/><circle cx="1052" cy="214" r="1.2"/><circle cx="975" cy="214" r="0.9"/>
+      </g>
+      <!-- the target body, still a long way off -->
+      <circle cx="1044" cy="150" r="9" fill="url(#world)"/>
+      <circle cx="1046" cy="152" r="9" fill="none" stroke="#c9c0b6" stroke-width="0.6" opacity="0.4"/>
+    </g>
+    <path d="M 950 96 A 78 78 0 0 1 1060 86" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.15"/>
+    <g fill="#5f687c">
+      <circle cx="1010" cy="64" r="3"/><circle cx="1096" cy="150" r="3"/><circle cx="1010" cy="236" r="3"/><circle cx="924" cy="150" r="3"/>
+    </g>
+  </g>
+
+  <!-- the row of pods, fading into the dark -->
+  <g opacity="0.35" filter="url(#soft)">
+    <rect x="470" y="470" width="150" height="56" rx="12" fill="#5f687c"/>
+    <rect x="490" y="452" width="110" height="24" rx="10" fill="#7d8aa3"/>
+  </g>
+  <g opacity="0.2" filter="url(#soft)">
+    <rect x="320" y="488" width="120" height="44" rx="10" fill="#5f687c"/>
+    <rect x="336" y="474" width="88" height="18" rx="8" fill="#7d8aa3"/>
+  </g>
+  <g opacity="0.12" filter="url(#softer)">
+    <rect x="200" y="500" width="96" height="36" rx="8" fill="#5f687c"/>
+    <rect x="94" y="508" width="80" height="30" rx="8" fill="#5f687c"/>
+  </g>
+
+  <!-- cold light from above -->
+  <polygon points="850,0 600,640 1100,640" fill="url(#beam)"/>
+  <ellipse cx="850" cy="640" rx="320" ry="56" fill="url(#pool)"/>
+
+  <!-- deck -->
+  <rect x="0" y="640" width="1200" height="160" fill="#0a0e1c"/>
+  <rect x="0" y="638" width="1200" height="4" fill="#1b2440"/>
+
+  <!-- cradle, with its cooling lines -->
+  <rect x="640" y="560" width="420" height="80" rx="4" fill="url(#cradle)"/>
+  <rect x="640" y="560" width="420" height="6" fill="#3b4664"/>
+  <g fill="none" stroke="#2b6699" stroke-width="4" opacity="0.7">
+    <path d="M 1060 600 Q 1110 600 1110 640"/>
+    <path d="M 1060 616 Q 1094 616 1094 640"/>
+  </g>
+
+  <!-- pod -->
+  <g>
+    <ellipse cx="850" cy="562" rx="200" ry="14" fill="#000" opacity="0.5" filter="url(#soft)"/>
+    <rect x="660" y="430" width="380" height="130" rx="22" fill="url(#casing)"/>
+    <rect x="660" y="430" width="380" height="130" rx="22" fill="url(#frost)"/>
+    <!-- the seal -->
+    <rect x="660" y="428" width="380" height="5" fill="#8a877f"/>
+    <line x1="660" y1="430.5" x2="1040" y2="430.5" stroke="#5f5c55" stroke-width="1"/>
+    <!-- latch housings -->
+    <rect x="690" y="422" width="22" height="18" rx="3" fill="#b9b6ad" stroke="#7a776f" stroke-width="1"/>
+    <rect x="988" y="422" width="22" height="18" rx="3" fill="#b9b6ad" stroke="#7a776f" stroke-width="1"/>
+    <!-- lid -->
+    <path d="M 660 430 L 660 390 Q 660 340 710 340 L 990 340 Q 1040 340 1040 390 L 1040 430 Z" fill="url(#lid)"/>
+    <path d="M 660 430 L 660 390 Q 660 340 710 340 L 990 340 Q 1040 340 1040 390 L 1040 430 Z" fill="url(#frost)"/>
+    <!-- glass panel, gone white with frost -->
+    <rect x="700" y="372" width="300" height="118" rx="14" fill="url(#rime)"/>
+    <g clip-path="url(#panelClip)">
+      <ellipse cx="850" cy="431" rx="150" ry="40" fill="#ffffff" opacity="0.5" filter="url(#softer)"/>
+      <g stroke="#ffffff" stroke-width="1.2" opacity="0.7" fill="none">
+        <path d="M 712 384 l 26 14 m -12 -6 l 4 -10 m 2 12 l 10 -2"/>
+        <path d="M 988 478 l -30 -12 m 12 5 l -2 12 m -6 -9 l -12 4"/>
+        <path d="M 716 476 l 22 -18 m -10 8 l 10 6"/>
+      </g>
+    </g>
+    <rect x="700" y="372" width="300" height="118" rx="14" fill="none" stroke="#8a877f" stroke-width="3"/>
+    <rect x="700" y="372" width="300" height="118" rx="14" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.5"/>
+    <path d="M 700 352 Q 850 342 1000 352" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6" filter="url(#soft)"/>
+    <!-- status light on the housing -->
+    <circle cx="1012" cy="520" r="7" fill="#2a3350" stroke="#8a877f" stroke-width="1.5"/>
+    <circle cx="1012" cy="520" r="2.5" fill="#8cc8ee"/>
+    <circle cx="1012" cy="520" r="8" fill="#8cc8ee" opacity="0.25" filter="url(#soft)"/>
+  </g>
+</svg>

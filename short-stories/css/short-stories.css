@@ -363,6 +363,15 @@ section { padding: 4rem 0; }
 
 .story-teaser { font-size: 1.05rem; }
 
+/* The author's advice on reading order */
+.story-note {
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.story-note a { color: var(--accent-deep); }
+
 .story-summary .btn { margin-bottom: 0; }
 
 .list-note {
@@ -450,6 +459,12 @@ section { padding: 4rem 0; }
     background-image: url("../images/livestock.svg");
     /* the scene sits in a low band, from the elephants' backs to the shallows, so a wide screen keeps all of it */
     background-position: 70% 68%;
+}
+
+.hero-the-mission {
+    background-image: url("../images/the_mission.svg");
+    /* keeps the pod, its cradle and the porthole above in view on a wide screen */
+    background-position: 70% 50%;
 }
 
 /* ----- Reading column ----- */
@@ -825,6 +840,36 @@ section { padding: 4rem 0; }
     margin-bottom: 0.3rem;
 }
 
+/* ----- The Mission: the ship's log, entry by entry ----- */
+.story-the-mission .entry { margin: 0 0 2.8rem; }
+
+/* The ship's and the cryopods' own entries keep their line breaks but wrap on a narrow screen */
+.story-the-mission pre.readout {
+    margin: 0;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.story-the-mission .entry-pod pre.readout { border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
+
+/* The header the log puts above each spoken entry */
+.story-body pre.entry-head {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--muted);
+    white-space: pre-wrap;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.story-body .entry-end {
+    font-style: italic;
+    color: var(--muted);
+}
+
 /* ----- Author's note ----- */
 .author-note {
     max-width: 40rem;
@@ -1049,6 +1094,8 @@ footer {
     .motion div { grid-template-columns: 1fr; gap: 0; padding: 0.35rem 0; }
     .story-body .vote { font-size: 0.74rem; letter-spacing: 0.1em; }
     .feed { padding: 0.9rem 1.1rem; font-size: 0.84rem; }
+    .story-the-mission pre.readout { font-size: 0.74rem; }
+    .story-body pre.entry-head { font-size: 0.72rem; }
 
     .author-note { padding: 1.8rem 1.3rem 1.2rem; }
 

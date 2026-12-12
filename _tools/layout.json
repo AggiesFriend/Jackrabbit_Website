@@ -24,6 +24,8 @@
         "links": [
             { "text": "Home", "href": "index.html" },
             { "text": "Books", "href": "books.html" },
+            { "text": "Trust Us", "href": "trust-us/index.html" },
+            { "text": "Short Stories", "href": "short-stories/index.html" },
             { "text": "Characters", "href": "characters.html" },
             { "text": "Encyclopaedia", "href": "encyclopaedia/encyclopaedia.html" },
             { "text": "Games", "href": "games.html" },

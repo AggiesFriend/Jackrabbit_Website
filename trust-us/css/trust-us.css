@@ -844,7 +844,8 @@ footer {
 }
 
 /* ----- Responsive ----- */
-@media screen and (max-width: 1080px) and (min-width: 769px) {
+/* Below 1280px the full-size nav gets crowded, so down to 960px it is compacted */
+@media screen and (max-width: 1280px) and (min-width: 961px) {
     .logo a { font-size: 1.45rem; }
 
     .nav-links li { margin-left: 0.5rem; }
@@ -858,13 +859,8 @@ footer {
     .nav-links .nav-return { padding: 0.4rem 0.6rem; }
 }
 
-@media screen and (max-width: 768px) {
-    h1 { font-size: 2.5rem; }
-    h2 { font-size: 1.9rem; }
-
-    .hero h1 { font-size: 3.2rem; }
-    .hero .tagline { font-size: 1.15rem; }
-
+/* The full nav needs about 930px, so the burger takes over below 960px */
+@media screen and (max-width: 960px) {
     .nav-links {
         position: absolute;
         right: 0;
@@ -890,6 +886,14 @@ footer {
     .burger { display: block; }
 
     .nav-active { transform: translateX(0%); }
+}
+
+@media screen and (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.9rem; }
+
+    .hero h1 { font-size: 3.2rem; }
+    .hero .tagline { font-size: 1.15rem; }
 
     .strands { grid-template-columns: 1fr; }
 

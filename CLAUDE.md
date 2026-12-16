@@ -70,12 +70,29 @@ Trust Us and Short Stories. It opens on hover for a mouse, and through the
 chevron button (`.submenu-toggle`) for touch and keyboard. The styles are in
 `css/styles.css` and the toggle is in `js/script.js`.
 
+## Folder pages: canonical tags and links
+
+A folder's `index.html` can be reached at two addresses (`/trust-us/` and
+`/trust-us/index.html`), which Google reports as "Duplicate without
+user-selected canonical". So:
+
+- every folder entry page — `trust-us/`, `short-stories/` and the four game
+  folders — carries a canonical tag naming the folder address, e.g.
+  `<link rel="canonical" href="https://www.jackrabbit-series.com/stolen_freedom/">`;
+- links to those pages point at the folder (`trust-us/`, `../short-stories/`,
+  `stolen_freedom/`), never at `…/index.html`. Inside `trust-us/` and
+  `short-stories/`, a link to the section's own front page is `./`.
+
+The site's home page is the exception: links to it stay `index.html`, and its
+canonical tag (`https://www.jackrabbit-series.com/`) covers the duplicate.
+
 ## Game folders hold build output
 
 `stolen_freedom/`, `Aggie_game/` and `Jackrabbit_hunt/` are copied in from
-their own projects. Anything hand-edited there — the umami snippet above
-especially — is lost the next time the game is rebuilt and copied over, so
-re-add it after each copy, and ideally keep it in the game's own source.
+their own projects. Anything hand-edited there — the umami snippet and the
+canonical tag above especially — is lost the next time the game is rebuilt
+and copied over, so re-add both after each copy, and ideally keep them in the
+game's own source.
 
 `tier_four/` is the exception: Tier Four is hand-written in this repo, so
 edit it directly. Its development tools, checks and notes live in

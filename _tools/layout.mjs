@@ -17,7 +17,7 @@
 //     node _tools/layout.mjs --check   list out-of-date pages and exit 1; change nothing
 //
 // In layout.json, write every href as a path from the site root with no
-// leading slash ("books.html", "trust-us/index.html"). The script turns it
+// leading slash ("books.html", "trust-us/"). The script turns it
 // into the right relative path for each page ("../books.html" from
 // encyclopaedia/), or a "/"-rooted path for pages listed in
 // "absolutePathPages" (404.html, which is served at any missing URL).

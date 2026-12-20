@@ -8,8 +8,8 @@
                 "href": "books.html",
                 "menu": [
                     { "text": "The Jackrabbit Series", "href": "books.html" },
-                    { "text": "Trust Us", "href": "trust-us/index.html" },
-                    { "text": "Short Stories", "href": "short-stories/index.html" }
+                    { "text": "Trust Us", "href": "trust-us/" },
+                    { "text": "Short Stories", "href": "short-stories/" }
                 ]
             },
             { "text": "Characters", "href": "characters.html" },
@@ -24,8 +24,8 @@
         "links": [
             { "text": "Home", "href": "index.html" },
             { "text": "Books", "href": "books.html" },
-            { "text": "Trust Us", "href": "trust-us/index.html" },
-            { "text": "Short Stories", "href": "short-stories/index.html" },
+            { "text": "Trust Us", "href": "trust-us/" },
+            { "text": "Short Stories", "href": "short-stories/" },
             { "text": "Characters", "href": "characters.html" },
             { "text": "Encyclopaedia", "href": "encyclopaedia/encyclopaedia.html" },
             { "text": "Games", "href": "games.html" },
